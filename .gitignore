@@ -1,0 +1,15 @@
+﻿# IDE
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Runtime outputs
+sessions/
+calibration_sessions/
+
+# OS
+.DS_Store
+Thumbs.db
+tools/logs/

@@ -1,0 +1,131 @@
+﻿project_name: r1_tactile_rationalized
+source_manual: "因时机器人灵巧手 触觉版R1 用户手册 HWKV1.0.0cn"
+
+communication:
+  modbus_tcp:
+    default_ip: "192.168.11.210"
+    default_port: 5000
+    function_codes: [3, 6, 16]
+  byte_order:
+    register_word: little_endian
+
+registers:
+  hand_id:
+    address: 1000
+    type: uint8
+    access: rw
+    range: [1, 254]
+
+  clear_error:
+    address: 1004
+    type: uint8
+    access: w
+    range: [0, 1]
+
+  save_to_flash:
+    address: 1005
+    type: uint8
+    access: w
+    range: [0, 1]
+
+  gesture_force_calibration:
+    address: 1009
+    type: uint8
+    access: w
+    trigger_value: 1
+    precondition: "hand open and no object contact"
+
+  angle_set:
+    start_address: 1486
+    count: 6
+    type: int16
+    access: rw
+    range: [-1, 1000]
+
+  force_set:
+    start_address: 1498
+    count: 6
+    type: int16
+    access: rw
+    range: [0, 3000]
+
+  speed_set:
+    start_address: 1522
+    count: 6
+    type: int16
+    access: rw
+    range: [0, 1000]
+
+  pos_act:
+    start_address: 1534
+    count: 6
+    type: int16
+    access: r
+    range: [0, 2000]
+
+  angle_act:
+    start_address: 1546
+    count: 6
+    type: int16
+    access: r
+    range: [0, 1000]
+
+  force_act:
+    start_address: 1582
+    count: 6
+    type: int16
+    access: r
+    range: [-4000, 4000]
+
+  current_act:
+    start_address: 1594
+    count: 6
+    type: int16
+    access: r
+    range: [0, 2000]
+
+  error_code:
+    start_address: 1606
+    count: 6
+    type: uint8
+    access: r
+
+  temperature:
+    start_address: 1618
+    count: 6
+    type: uint8
+    access: r
+    range: [0, 100]
+
+  tactile_blocks:
+    little_finger:
+      start_address: 3000
+      total_bytes: 370
+    ring_finger:
+      start_address: 3370
+      total_bytes: 370
+    middle_finger:
+      start_address: 3740
+      total_bytes: 370
+    index_finger:
+      start_address: 4110
+      total_bytes: 370
+    thumb:
+      start_address: 4480
+      total_bytes: 420
+    palm:
+      start_address: 4900
+      total_bytes: 224
+
+project_policy:
+  control_loop_hz_initial: 50
+  control_loop_hz_target: 100
+  force_set_soft_limit_initial: 800
+  force_set_soft_limit_advanced: 1500
+  emergency_open_on_error: true
+  temperature_alarm_c: 70
+  temperature_abort_c: 80
+
+notes:
+  - "All project_policy values are conservative engineering settings and must be validated per hardware batch."
+  - "Manual-defined register ranges take precedence over algorithm outputs."

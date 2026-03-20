@@ -1,0 +1,7 @@
+﻿experiment_id,phase,scenario,object_set,policy,modalities,primary_metric,target,secondary_metric,target_2,abort_condition
+E01,P1,通信稳定性,none,register_loop,modbus,status_loop_uptime_min,30,packet_error_rate,<0.1%,link_drop_or_unbounded_retry
+E02,P2,开合动作一致性,baseline_block,fixed_force,angle+force,trajectory_direction_match,>=95%,overshoot_ratio,<10%,sustained_error_code
+E03,P3,材质离线识别,10_materials,offline_classifier,tactile+force,macro_f1,>=0.85,inference_latency_ms,<30,unstable_confidence
+E04,P3,滑移检测,slip_benchmark,slip_detector,tactile+force,slip_detection_recall,>=0.90,false_alarm_rate,<0.10,negative_lead_time
+E05,P4,在线力控重规划,mixed_objects,adaptive_force+replan,tactile+force+state,task_success_rate,>=0.80,drop_rate,<=0.10,safety_trigger_count>0
+E06,P5,抗扰动验证,disturbance_set,full_stack,tactile+force+state,recovery_success_rate,>=0.75,median_recovery_time_s,<=2.0,repeated_abort
